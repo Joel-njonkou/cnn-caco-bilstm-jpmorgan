@@ -1,0 +1,25 @@
+# Entraînement / évaluation / export du BiLSTM JPM en PyTorch
+# Mac Intel (x86_64) : PyTorch ne publie plus de wheel macOS x86_64 après
+# 2.2.2, et ce torch exige numpy<2 (les torch >= 2.5 visent d'autres
+# plateformes). Sur une machine arm64/Linux, torch>=2.5 reste préférable.
+torch==2.2.2
+numpy>=1.26,<2
+pandas>=2.0
+matplotlib>=3.7
+scikit-learn>=1.3
+scipy>=1.10
+seaborn>=0.12
+requests>=2.31
+joblib>=1.3
+# Export et vérification ONNX (versions epinglees : dernieres wheels
+# binaires macOS x86_64 disponibles pour ce Mac Intel)
+onnx==1.16.2
+onnxruntime==1.19.2
+safetensors>=0.4
+# Notebooks
+jupyter>=1.0
+ipykernel>=6.29
+nbconvert>=7.16
+# Service d'inférence du notebook 04 (application_exemple.py)
+fastapi>=0.110
+httpx>=0.27

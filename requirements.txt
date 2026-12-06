@@ -1,0 +1,13 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
+streamlit==1.41.1
+plotly==7.2.0
+torch==2.2.2+cpu
+torchvision==0.17.2+cpu
+numpy==1.26.4
+pandas==2.2.3
+Pillow==11.3.0
+scipy==1.17.1
+scikit-learn==1.9.1
+joblib==1.6.0
+safetensors==0.8.0
+pyarrow==17.0.0

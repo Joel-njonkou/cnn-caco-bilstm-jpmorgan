@@ -1,0 +1,37 @@
+# Fichiers inutiles au déploiement Streamlit (et/ou volumineux)
+__pycache__/
+*.py[cod]
+.DS_Store
+.streamlit/
+.ipynb_checkpoints/
+
+# Dataset complet (1 Go) : seuls les échantillons de streamlit_app/samples/ sont versionnés
+data/
+cache_images/
+
+# CNN : seul le checkpoint déployé est nécessaire
+artifacts/runs/
+artifacts/cnn_gradcam.png
+artifacts/cnn_overfitting_curves.png
+artifacts/cnn_precision_recall.png
+artifacts/cnn_test_errors.png
+artifacts/cnn_models_comparison.png
+artifacts/cnn_model_comparison.csv
+
+# BiLSTM : seuls les fichiers du paquet utilisés par l'app sont versionnés
+outputs/figures/
+outputs/fenetres.npz
+outputs/config_cible.json
+outputs/split_manifest.csv
+outputs/statistiques.json
+outputs/pytorch/model_state_dict.pt
+outputs/pytorch/biLSTM_jpm_pytorch.onnx
+outputs/pytorch/figures/01_entrainement_pytorch.png
+outputs/pytorch/figures/03_regimes.png
+
+# Données régénérables / non lues par l'app (elle recalcule les variables depuis les OHLCV)
+donnees/jpm_features.csv
+donnees/provenance.json
+
+# Exemple FastAPI généré par le notebook (l'app Streamlit ne l'importe pas)
+application_exemple.py

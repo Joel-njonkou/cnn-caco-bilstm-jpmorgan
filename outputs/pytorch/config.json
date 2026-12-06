@@ -1,0 +1,86 @@
+{
+  "nom": "biLSTM_jpm_pytorch_20j",
+  "lookback": 60,
+  "horizon": 20,
+  "variables": [
+    "ret_1",
+    "ret_5",
+    "ret_20",
+    "vol_20",
+    "vol_60",
+    "garch_vol",
+    "range_hl",
+    "ret_oc",
+    "volume_z20",
+    "rsi_14",
+    "macd_norm",
+    "macd_signal",
+    "bb_position",
+    "drawdown_252",
+    "spx_ret_1",
+    "spx_ret_20",
+    "xlf_ret_1",
+    "vix_log",
+    "tnx_chg_5",
+    "pente_courbe"
+  ],
+  "echelle_cible": [
+    1.1130858938873514,
+    1.5738161426117796,
+    1.929786380546065,
+    2.2411603907838233,
+    2.5188635302294435,
+    2.7631345055326504,
+    2.9830866536735634,
+    3.1797399972224323,
+    3.364619098246037,
+    3.538672988881213,
+    3.71050550139881,
+    3.8694949573449295,
+    4.02252099814577,
+    4.158810648258784,
+    4.289224649337364,
+    4.411033705938619,
+    4.539519010241733,
+    4.677911516148177,
+    4.801741178366353,
+    4.920730427825204
+  ],
+  "mode_cible": "normalisee_vol",
+  "vol_reference": "vol_20",
+  "framework": "pytorch",
+  "variante": "bi_empilee",
+  "hyperparametres": {
+    "optimiseur": "Adam lr=1e-3",
+    "perte": "Huber delta=1",
+    "batch": 64,
+    "shuffle": false,
+    "patience_arret": 12,
+    "epoques_modele_final": 2,
+    "graine": 42
+  },
+  "preprocessing": {
+    "scaler": "outputs/pytorch/scaler.joblib",
+    "bornes": {
+      "entrainement": [
+        "2000-01-01",
+        "2018-12-31"
+      ],
+      "validation": [
+        "2019-01-01",
+        "2021-12-31"
+      ],
+      "test": [
+        "2022-01-01",
+        "2026-12-31"
+      ]
+    },
+    "garch": {
+      "omega": 8.856456533526563e-07,
+      "alpha": 0.03277139310106323,
+      "beta": 0.9214440446833494,
+      "nu_student": 5.763174654955642,
+      "mu": 0.00014604476940243476
+    }
+  }
+}
