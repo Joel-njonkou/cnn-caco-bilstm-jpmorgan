@@ -40,12 +40,12 @@ def hero(title, subtitle, css_class=""):
                 unsafe_allow_html=True)
 
 
-PAGE_SLUGS = {"Accueil": "accueil", "CNN — Cacao": "cnn", "BiLSTM — JPM": "bilstm"}
-_SLUG_TO_PAGE = {v: k for k, v in PAGE_SLUGS.items()}
-_qp_page = st.query_params.get("page", "")
-if _qp_page in _SLUG_TO_PAGE:
-    st.session_state.page = _SLUG_TO_PAGE[_qp_page]
-elif "page" not in st.session_state:
+def go_to(target):
+    # Callback on_click : exécuté avant l'instanciation des widgets du run suivant.
+    st.session_state.page = target
+
+
+if "page" not in st.session_state:
     st.session_state.page = "Accueil"
 page = st.session_state.page
 
@@ -54,11 +54,10 @@ st.sidebar.markdown(
     '<div class="sidebar-sub">CNN cacao · BiLSTM JPM<br>Une seule application, deux modèles.</div></div>',
     unsafe_allow_html=True)
 NAV_ICONS = {"Accueil": "🏠", "CNN — Cacao": "🍫", "BiLSTM — JPM": "📈"}
-_liens_nav = "".join(
-    f'<a class="nav-item{" active" if _item == page else ""}" href="?page={PAGE_SLUGS[_item]}">'
-    f"<span>{NAV_ICONS[_item]}</span><span>{_item}</span></a>"
-    for _item in PAGES)
-st.sidebar.markdown(f'<div class="sidebar-nav">{_liens_nav}</div>', unsafe_allow_html=True)
+for _item in PAGES:
+    st.sidebar.button(f"{NAV_ICONS[_item]}  {_item}", key=f"nav_{_item}",
+                      type="primary" if _item == page else "secondary",
+                      use_container_width=True, on_click=go_to, args=(_item,))
 st.sidebar.markdown(
     '<div class="sidebar-foot-card"><b>CNN :</b> EfficientNet-B0 sélectionné (checkpoint calibré).<br>'
     '<b>BiLSTM :</b> paquet outputs/pytorch/ (safetensors + scaler).</div>',
@@ -79,7 +78,7 @@ def cnn_metrics():
         return json.load(f)
 
 
-# La navigation se fait par liens ancrés (?page=…), définis plus haut.
+# Navigation par boutons latéraux (même onglet), définie plus haut.
 
 
 # ------------------------------------------------------------------ Accueil
@@ -103,7 +102,8 @@ def show_home():
         a.metric("Précision (test)", f"{met_cnn.get('accuracy', 0):.1%}" if met_cnn else "—")
         b.metric("F1 macro (test)", f"{met_cnn.get('macro_f1', 0):.3f}" if met_cnn else "—")
         c.metric("Classes", "3")
-        st.markdown('<a class="btn-link" href="?page=cnn">Ouvrir la page CNN</a>', unsafe_allow_html=True)
+        st.button("Ouvrir la page CNN", key="go_cnn", type="primary",
+                  on_click=go_to, args=("CNN — Cacao",))
 
     with st.container(border=True):
         st.markdown('<div class="card-title">📈 Prévision JPM — 20 séances</div>', unsafe_allow_html=True)
@@ -115,7 +115,8 @@ def show_home():
         a.metric("MAE test (modèle)", f"{mae_modele:.2f} $" if mae_modele else "—")
         b.metric("Direction J+20", f"{direction:.1%}" if direction else "—")
         c.metric("Horizon", "20 jours")
-        st.markdown('<a class="btn-link" href="?page=bilstm">Ouvrir la page BiLSTM</a>', unsafe_allow_html=True)
+        st.button("Ouvrir la page BiLSTM", key="go_jpm", type="primary",
+                  on_click=go_to, args=("BiLSTM — JPM",))
 
     st.markdown("### Résultats récents")
     col1, col2 = st.columns(2, gap="large")

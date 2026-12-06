@@ -124,32 +124,39 @@ section[data-testid="stSidebar"] hr { border-color: rgba(255,255,255,.25); }
 .small-note { color: #64748b; font-size: .85rem; }
 .footer-note { text-align: center; color: #64748b !important; font-size: .82rem; margin-top: 2.2rem; }
 
-/* ---------- Navigation latérale façon menu d'application (liens stylés) ---------- */
-.sidebar-nav { display: flex; flex-direction: column; gap: .5rem; margin: .4rem 0 1.2rem 0; }
-.nav-item {
-    display: flex; align-items: center; gap: .65rem;
-    padding: .8rem 1.1rem; border-radius: 14px;
-    background: rgba(8, 20, 35, .88) !important;
-    color: #f1f5f9 !important;
-    border: 1px solid rgba(255,255,255,.22);
-    font-weight: 600; font-size: 1rem; text-decoration: none !important;
-    transition: background .15s ease, transform .15s ease;
+/* ---------- Navigation latérale façon menu d'application (boutons, même onglet) ---------- */
+/* Streamlit 1.41 : le bouton porte data-testid="stBaseButton-primary|secondary"
+   et le libellé est dans un <p> enfant qui a sa propre couleur de thème :
+   il faut donc forcer la couleur du <p> aussi, sinon il reste gris illisible. */
+section[data-testid="stSidebar"] button[data-testid^="stBaseButton-"] {
+    width: 100%;
+    justify-content: flex-start;
+    text-align: left;
+    font-size: 1rem !important;
+    font-weight: 600 !important;
+    padding: .8rem 1.1rem !important;
+    border-radius: 14px !important;
+    margin-bottom: .35rem;
 }
-.nav-item:hover { background: rgba(255,255,255,.20) !important; transform: translateX(3px); }
-.nav-item.active {
+section[data-testid="stSidebar"] button[data-testid="stBaseButton-secondary"] {
+    background: rgba(8, 20, 35, .88) !important;
+    border: 1px solid rgba(255,255,255,.22) !important;
+    box-shadow: none !important;
+}
+section[data-testid="stSidebar"] button[data-testid="stBaseButton-secondary"]:hover {
+    background: rgba(255,255,255,.20) !important;
+}
+section[data-testid="stSidebar"] button[data-testid="stBaseButton-secondary"] p {
+    color: #f1f5f9 !important;
+}
+section[data-testid="stSidebar"] button[data-testid="stBaseButton-primary"] {
     background: linear-gradient(120deg, #22c55e, #0284c7) !important;
-    color: #ffffff !important;
-    border-color: transparent;
+    border: none !important;
     box-shadow: 0 8px 20px rgba(34,197,94,.35);
 }
-.btn-link {
-    display: inline-block; margin-top: .5rem;
-    padding: .55rem 1.4rem; border-radius: 999px;
-    background: linear-gradient(120deg, #16a34a, #0284c7) !important;
-    color: #ffffff !important; font-weight: 600; text-decoration: none !important;
-    box-shadow: 0 10px 22px rgba(2,132,199,.30);
+section[data-testid="stSidebar"] button[data-testid="stBaseButton-primary"] p {
+    color: #ffffff !important;
 }
-.btn-link:hover { filter: brightness(1.08); }
 .stButton > button[data-testid="stBaseButton-primary"] {
     background: linear-gradient(120deg, #16a34a, #0284c7) !important;
     color: #fff !important;
